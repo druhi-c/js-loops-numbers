@@ -1,34 +1,34 @@
-let sumNumber=10;
-let tableNumber=5;
-let primeNumber=17;
-let factorNumber=153;
-let digitNumber=139;
-let armstrongNumber=153;
+let sumNumber = 10;
+let tableNumber = 5;
+let primeNumber = 17;
+let factorNumber = 153;
+let digitNumber = 139;
+let armstrongNumber = 153;
 
-let sum=0;
-for (let i=1;i<=sumNumber;i++) {
-	sum=sum+i;
+let sum = 0;
+for (let i = 1; i <= sumNumber; i++) {
+  sum = sum + i;
 }
-let sumResult="Sum of first "+sumNumber+" numbers: "+sum;
+let sumResult = "Sum of first " + sumNumber + " numbers: " + sum;
 console.log(sumResult);
-document.getElementById("sum").textContent=sumResult;
+document.getElementById("sum").textContent = sumResult;
 
-let tableResult="";
-for (let i=1;i<=10;i++) {
-	tableResult=tableResult+tableNumber+" x "+i+" = "+(tableNumber*i)+"\n";
+let tableResult = "";
+for (let i = 1; i <= 10; i++) {
+  tableResult = tableResult + tableNumber + " x " + i + " = " + (tableNumber * i) + "\n";
 }
-console.log("Table of "+tableNumber+":\n"+tableResult);
+console.log("Table of " + tableNumber + ":\n" + tableResult);
 document.getElementById("table").textContent = tableResult.trim();
 
 let count = 0;
 for (let i = 1; i <= primeNumber; i++) {
-	if  (primeNumber % i === 0) {
-		count++;
-	}
+  if (primeNumber % i === 0) {
+    count++;
+  }
 }
-let primeResult = "Is " + primeNumber + " a prime number? " + (count === 2 ? "Yes" : "No);
+let primeResult = "Is " + primeNumber + " a prime number? " + (count === 2 ? "Yes" : "No");
 console.log(primeResult);
-document.getElementById("prime).textContent = primeResult;
+document.getElementById("prime").textContent = primeResult;
 
 let factors = "";
 for (let i = 1; i <= factorNumber; i++) {
@@ -46,8 +46,8 @@ document.getElementById("factors").textContent = factorResult;
 let temp = digitNumber;
 let digitSum = 0;
 while (temp > 0) {
-  digitSum = digitSum + (temp % 10);
-  temp = Math.floor(temp / 10);
+  digitSum = digitSum + (temp % 10); // take the last digit
+  temp = Math.floor(temp / 10);      // remove the last digit
 }
 let digitResult = "Sum of digits of " + digitNumber + ": " + digitSum;
 console.log(digitResult);
